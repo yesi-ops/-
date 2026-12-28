@@ -21,8 +21,10 @@ st.set_page_config(
 st.title("Mermaid")
 
 #logo
-st.logo('resources/logo.jpg', size="large")
+current_dir = os.path.dirname(__file__)
+logo_path = os.path.join(current_dir, "resources", "logo.jpg")
 
+st.logo(logo_path, size="large")
 #初始化
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
