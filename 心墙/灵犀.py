@@ -23,6 +23,11 @@ st.title("Mermaid")
 #logo
 current_dir = os.path.dirname(__file__)
 logo_path = os.path.join(current_dir, "resources", "logo.jpg")
+user_avatar_path = os.path.join(current_dir, "resources", "user.jpeg")
+assistant_avatar_path = os.path.join(current_dir, "resources", "assistant.jpg")
+
+st.logo(logo_path, size="large")
+
 
 st.logo(logo_path, size="large")
 #初始化
@@ -31,13 +36,14 @@ if "chat_history" not in st.session_state:
 
 #遍历展示聊天信息
 for message in st.session_state.chat_history:
-    avatar_image = 'resources/user.jpeg' if message["role"] == "user" else 'resources/assistant.jpg'
+    avatar_image = user_avatar_path if message["role"] == "user" else assistant_avatar_path
     st.chat_message(message["role"], avatar=avatar_image).write(message["content"])
 
 #输入
 prompt = st.chat_input("您好！")
 if prompt:
-    st.chat_message('user',avatar='resources/user.jpeg').write(prompt)
+    st.chat_message('user', avatar=user_avatar_path).write(prompt)
+
     print('------------------用户输入------------------')
     print(prompt)
 
@@ -62,7 +68,7 @@ if prompt:
         reasoning_effort="high",
         extra_body={"thinking": {"type": "enabled"}},
     )
-    st.chat_message('assistant',avatar='resources/assistant.jpg').write(response.choices[0].message.content)
+    st.chat_message('assistant', avatar=assistant_avatar_path).write(response.choices[0].message.content)
 
 
     print('------------------大模型输出------------------')
