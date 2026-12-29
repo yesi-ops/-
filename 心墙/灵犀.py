@@ -64,13 +64,26 @@ if prompt:
             *st.session_state.chat_history,
 
         ],
-        stream=False,
+        stream=True,
         reasoning_effort="high",
         extra_body={"thinking": {"type": "enabled"}},
     )
-    st.chat_message('assistant', avatar=assistant_avatar_path).write(response.choices[0].message.content)
+    #非流式输出
+    # st.chat_message('assistant', avatar=assistant_avatar_path).write(response.choices[0].message.content)
+
+    #流式输出
+    response_st = st.empty()
+    full_response = ""
+    for chunk in response:
+        if chunk.choices[0].delta.content is not None:
+           content = chunk.choices[0].delta.content
+
+           full_response += content
+           # 流式输出
+           response_st.chat_message('assistant', avatar=assistant_avatar_path).write(full_response)
 
 
     print('------------------大模型输出------------------')
-    print(response.choices[0].message.content)
-    st.session_state.chat_history.append({"role": "assistant", "content": response.choices[0].message.content})
+    print(full_response)
+
+    st.session_state.chat_history.append({"role": "assistant", "content": full_response})
